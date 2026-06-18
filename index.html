@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasturiy Ta'minotni Testlash: Qora va Oq Quti</title>
+    <style>
+        /* ----------------------------------------------------
+           CSS: Global Styles & Custom Variables
+        ---------------------------------------------------- */
+        :root {
+            --bg-dark: #0f172a;
+            --card-black: rgba(30, 41, 59, 0.7);
+            --card-white: rgba(255, 255, 255, 0.9);
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --text-light: #f8fafc;
+            --text-dark: #0f172a;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Background Animations */
+        .background-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+            top: -200px;
+            left: -200px;
+            z-index: -1;
+            animation: float 10s infinite alternate;
+        }
+
+        .background-glow-2 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+            bottom: -150px;
+            right: -150px;
+            z-index: -1;
+            animation: float 12s infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 50px) scale(1.2); }
+        }
+
+    
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 6rem 5% 4rem 5%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        /* ----------------------------------------------------
+           Main Split Sections (Black Box vs White Box)
+        ---------------------------------------------------- */
+        .split-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            border-radius: 24px;
+            padding: 3rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Qora Quti Card Spec */
+        .black-box-card {
+            background: var(--card-black);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .black-box-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 30px 60px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Oq Quti Card Spec */
+        .white-box-card {
+            background: var(--card-white);
+            color: var(--text-dark);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .white-box-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 30px 60px rgba(168, 85, 247, 0.2);
+        }
+
+        .card-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .black-box-card .card-badge {
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--accent-blue);
+        }
+
+        .white-box-card .card-badge {
+            background: rgba(168, 85, 247, 0.2);
+            color: var(--accent-purple);
+        }
+
+        .card h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+        /* ----------------------------------------------------
+           Interactive Playground / Simulation
+        ---------------------------------------------------- */
+        .interactive-section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: rgba(30, 41, 59, 0.4);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+        }
+
+        .control-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #94a3b8;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.6);
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+        }
+
+        .display-panel {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            min-height: 300px;
+        }
+
+        .box-visualization {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: 2px dashed rgba(255,255,255,0.2);
+        }
+
+        .box-black-active {
+            background: #000;
+            color: #fff;
+            border-style: solid;
+            box-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+
+        .box-white-active {
+            background: #fff;
+            color: #000;
+            border-style: solid;
+            box-shadow: 0 0 30px rgba(255,255,255,0.8);
+        }
+
+        .console-output {
+            background: #020617;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #4ade80;
+            flex-grow: 1;
+            margin-top: 1.5rem;
+            overflow-y: auto;
+            max-height: 120px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .toggle-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 0.75rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .toggle-btn.active {
+            background: var(--accent-blue);
+            color: var(--bg-dark);
+            border-color: var(--accent-blue);
+        }
+
+        /* ----------------------------------------------------
+           Footer
+        ---------------------------------------------------- */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .split-container, .simulator-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav a {
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-glow"></div>
+    <div class="background-glow-2"></div>
+
+    <header>
+        <div class="logo">QA Architecture</div>
+        <nav>
+            <a href="#concepts">Metodlar</a>
+            <a href="#simulator">Interaktiv Simulyator</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Dasturiy Ta'minotni <span>Professional Testlash</span> Tizimi</h1>
+        <p>Tizim ichki arxitekturasini bilgan holda ("Oq quti") yoki faqat kirish-chiqish ma'lumotlariga tayanib ("Qora quti") test ssenariylarini tahlil qilish va chegaraviy qiymatlarni hisoblash platformasi.</p>
+    </section>
+
+    <section class="split-container" id="concepts">
+        
+        <div class="card black-box-card">
+            <span class="card-badge">Tashqi Tahlil</span>
+            <h2>"Qora Quti" Testlash</h2>
+            <p>Dasturning ichki kodi, tuzilishi va arxitekturasi test qiluvchiga ma'lum bo'lmagan holatda o'tkaziladi. Bu metodda faqat tizim funksionalligi, kiruvchi ma'lumotlar va kutilayotgan natijalar tekshiriladi.</p>
+            <p><strong>Chegaraviy Tahlil (Boundary Value Analysis):</strong> Qora quti uslubida xatoliklarning aksariyati kiritish maydonlarining chegaralarida (eng kichik va eng katta qiymatlar nuqtasida) sodir bo'ladi. Masalan, [1-100] oralig'i uchun chegaraviy nuqtalar: 0, 1, 100, 101 hisoblanadi.</p>
+        </div>
+
+        <div class="card white-box-card">
+            <span class="card-badge">Ichki Tahlil</span>
+            <h2>"Oq Quti" Testlash</h2>
+            <p>Dasturning ichki kodi, funksiyalari, massivlari va mantiqiy tarmoqlanishlari to'liq ko'rinib turgan holatda amalga oshiriladi. Odatda dasturchilar yoki maxsus QA muhandislari tomonidan kod darajasida tekshiriladi.</p>
+            <p><strong>Tasdiqlardan foydalanish (Statements & Code Coverage):</strong> Kod ichidagi har bir shart operatori (if/else), sikllar (for/while) va mantiqiy yo'llar to'g'ri ishlayotganligini tasdiqlash uchun maxsus test ssenariylari ishlab chiqiladi.</p>
+        </div>
+
+    </section>
+
+    <section class="interactive-section" id="simulator">
+        <h2 class="section-title">Interaktiv QA Simulyatori</h2>
+        
+        <div class="simulator-grid">
+            
+            <div class="control-panel">
+                <p style="margin-bottom: 1rem; color: #94a3b8;">Simulyatsiya rejimini tanlang va test qiymatini kiritib tizim qanday ishlashini kuzating:</p>
+                
+                <div class="toggle-container">
+                    <button class="toggle-btn active" id="btn-black" onclick="setMode('black')">"Qora Quti" Mode</button>
+                    <button class="toggle-btn" id="btn-white" onclick="setMode('white')">"Oq Quti" Mode</button>
+                </div>
+
+                <div class="input-group">
+                    <label id="input-label">Yosh chegarasini tekshirish (Ruxsat etilgan: 18 - 65 yosh)</label>
+                    <input type="number" id="test-input" placeholder="Qiymat kiriting (Masalan: 17, 18, 66)..." value="18">
+                </div>
+
+                <button class="btn" onclick="runTest()">Testni Ishga Tushirish</button>
+            </div>
+
+            <div class="display-panel">
+                <div id="visual-box" class="box-visualization box-black-active">
+                    QORA QUTI (Ichki kod yashirilgan)
+                </div>
+
+                <div class="console-output" id="console-log">
+                    [Tizim tayyor] Sinov rejimini tanlang va tugmani bosing...
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Software Engineering Portfolio. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        let currentMode = 'black';
+        const consoleLog = document.getElementById('console-log');
+        const visualBox = document.getElementById('visual-box');
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.getElementById('btn-black').classList.toggle('active', mode === 'black');
+            document.getElementById('btn-white').classList.toggle('active', mode === 'white');
+
+            if (mode === 'black') {
+                visualBox.className = "box-visualization box-black-active";
+                visualBox.innerText = 'QORA QUTI (Ichki kod yashirilgan)';
+                logMessage("[Tizim]: Qora quti rejimiga o'tildi. Chegaraviy qiymatlar tahlil qilinadi.");
+            } else {
+                visualBox.className = "box-visualization box-white-active";
+                visualBox.innerHTML = 'KOD DIAGRAMMASI:<br>if (age >= 18 && age <= 65)';
+                logMessage("[Tizim]: Oq quti rejimiga o'tildi. Ichki mantiqiy operatorlar tekshiriladi.");
+            }
+        }
+
+        function logMessage(text) {
+            consoleLog.innerHTML += `<br>${text}`;
+            consoleLog.scrollTop = consoleLog.scrollHeight;
+        }
+
+        function runTest() {
+            const val = parseInt(document.getElementById('test-input').value);
+            
+            if (isNaN(val)) {
+                logMessage("[Xatolik]: Iltimos haqiqiy son kiriting!");
+                return;
+            }
+
+            logMessage(`---------------------------------------`);
+            logMessage(`[Kiritilgan qiymat]: ${val}`);
+
+            if (currentMode === 'black') {
+                // Boundary Value Analysis Logic Simulation
+                logMessage(`[Tahlil]: Kirish maydoni chegaralari tahlil qilinmoqda (18 va 65)...`);
+                if (val === 17 || val === 66) {
+                    logMessage(`[Natija]: ❌ Chegara ortidagi xavfli qiymat aniqlandi! Tizimga kirish rad etildi.`);
+                } else if (val === 18 || val === 65) {
+                    logMessage(`[Natija]:  Kritik chegara nuqtasi muvaffaqiyatli tekshirildi. Ruxsat berildi.`);
+                } else if (val > 18 && val < 65) {
+                    logMessage(`[Natija]:  Ekvivalentlik klassi ichidagi normal qiymat. Ruxsat berildi.`);
+                } else {
+                    logMessage(`[Natija]: ❌ Chegaradan tashqarida! Rad etildi.`);
+                }
+            } else {
+                // White Box Statement Coverage Simulation
+                logMessage(`[Mantiqiy tekshiruv]: 'if (age >= 18)' sharti bajarilmoqda...`);
+                let step1 = val >= 18;
+                logMessage(`[Kod yo'nalishi (Branch 1)]: ${step1 ? 'TRUE' : 'FALSE'}`);
+                
+                logMessage(`[Mantiqiy tekshiruv]: '&& (age <= 65)' sharti bajarilmoqda...`);
+                let step2 = val <= 65;
+                logMessage(`[Kod yo'nalishi (Branch 2)]: ${step2 ? 'TRUE' : 'FALSE'}`);
+
+                if (step1 && step2) {
+                    logMessage(`[Natija]:  Barcha mantiqiy operatorlar True qaytardi. Kod to'liq qoplandi (100% Statement Coverage).`);
+                } else {
+                    logMessage(`[Natija]: ❌ Kodning 'Else' qismidagi istisno bloki ishladi.`);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
